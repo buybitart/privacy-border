@@ -1,0 +1,204 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #050505;
+  --muted: #5b5b5b;
+  --line: #d8d8d8;
+  --soft: #f8f8f8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  width: 390px;
+  height: 620px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.32 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.app {
+  height: 620px;
+  padding: 14px;
+  display: grid;
+  grid-template-rows: 48px minmax(82px, auto) 292px 66px 44px;
+  gap: 8px;
+}
+.top {
+  display: grid;
+  grid-template-columns: 38px 1fr 36px;
+  align-items: center;
+  gap: 10px;
+}
+.mark {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #000 0 50%, #fff 50% 100%);
+  box-shadow: 0 0 0 1px #000 inset;
+}
+.titleBox { min-width: 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 17px; line-height: 1.05; font-weight: 900; letter-spacing: -0.2px; }
+#pageInfo {
+  margin-top: 4px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.state {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #000;
+  border-radius: 999px;
+  font-size: 0;
+  font-weight: 900;
+  background: #fff;
+  color: transparent;
+}
+.state.hot { background: #000; color: #fff; }
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.mainPanel {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: inherit;
+  opacity: .7;
+  margin-bottom: 5px;
+}
+h2 { font-size: 15px; line-height: 1.08; margin-bottom: 4px; }
+.mainPanel p, .reportPanel p {
+  font-size: 12.4px;
+  line-height: 1.25;
+  overflow: hidden;
+}
+.mainPanel { min-height: 82px; overflow: visible; padding-top: 7px; padding-bottom: 7px; }
+.mainPanel p {
+  display: block;
+  overflow: visible;
+}
+.reportPanel p {
+  color: #111;
+  display: block;
+}
+.evidenceList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.evidenceList > span {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 8px;
+  background: var(--soft);
+  font-size: 12px;
+  font-weight: 850;
+  white-space: nowrap;
+  overflow: hidden;
+  min-height: 26px;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 70px 54px 84px 64px 56px;
+  gap: 6px;
+}
+.btn {
+  height: 38px;
+  border: 1.5px solid #000;
+  border-radius: 12px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-weight: 850;
+  font-size: 12px;
+  cursor: pointer;
+}
+.btn.primary { background: #000; color: #fff; }
+.btn.ghost { border-color: var(--line); color: #333; }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn:hover:not(:disabled) { opacity: .76; }
+
+.evidenceList .kv { display: flex; }
+.evidenceList .k { font-weight: 900; flex: 0 0 auto; }
+.evidenceList .v { font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+
+/* v0.40.10: color-coded risk levels and Rule Check names match the privacy proof logic. */
+.evidencePanel {
+  min-height: 292px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.evidencePanel .eyebrow {
+  margin-bottom: 8px;
+}
+.evidencePanel .evidenceList {
+  height: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 7px;
+  grid-template-rows: repeat(8, 25px);
+}
+.evidencePanel .evidenceList > span {
+  width: 100%;
+  min-height: 25px;
+  padding: 6px 8px;
+  line-height: 1;
+  font-size: 10.8px;
+}
+.evidencePanel .evidenceList .k,
+.evidencePanel .evidenceList .v {
+  line-height: 1;
+}
+
+
+.guardLine { margin-top: 4px; font-size: 11px; line-height: 1.15; color: #444; white-space: normal; overflow: visible; }
+.guardLine.warn { color: #000; font-weight: 850; }
+
+
+.riskLine {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: .01em;
+}
+
+/* v0.40.10: the main circle icon is fully filled with the alert color. */
+.mark.level-low { background: #2e7d32; box-shadow: 0 0 0 1px #000 inset; }
+.mark.level-medium { background: #ffd54a; box-shadow: 0 0 0 1px #000 inset; }
+.mark.level-high { background: #d32f2f; box-shadow: 0 0 0 1px #000 inset; }
+.mark.level-critical { background: #f57c00; box-shadow: 0 0 0 1px #000 inset; }
+
+.state.level-low { background: #2e7d32; color: #fff; border-color: #1b5e20; }
+.state.level-medium { background: #ffd54a; color: #000; border-color: #b8860b; }
+.state.level-high { background: #d32f2f; color: #fff; border-color: #7f0000; }
+.state.level-critical { background: #f57c00; color: #000; border-color: #9c4a00; }
+.mainPanel.level-low { border-color: #2e7d32; box-shadow: inset 0 0 0 2px #2e7d32; }
+.mainPanel.level-medium { border-color: #ffd54a; box-shadow: inset 0 0 0 2px #ffd54a; }
+.mainPanel.level-high { border-color: #d32f2f; box-shadow: inset 0 0 0 2px #d32f2f; }
+.mainPanel.level-critical { border-color: #f57c00; box-shadow: inset 0 0 0 2px #f57c00; }
+
+
+/* v0.40.10: risk circles use color only, no short text labels. */
+.state { color: transparent; font-size: 0; }
+.state::after { content: ''; display: block; width: 100%; height: 100%; border-radius: 999px; }

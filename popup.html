@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Border</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div id="riskMark" class="mark" aria-hidden="true"></div>
+      <div class="titleBox">
+        <h1>Privacy Border</h1>
+        <p id="pageInfo">Reading page…</p>
+      </div>
+      <div id="badgeState" class="state" title="Risk level"></div>
+    </header>
+
+    <section id="alertCard" class="panel mainPanel">
+      <div class="eyebrow">Status</div>
+      <h2 id="alertTitle">No alert</h2>
+      <p id="alertText">No profiling pattern was found.</p>
+      <p id="riskLine" class="riskLine">Risk level: None</p>
+    </section>
+
+    <section class="panel evidencePanel">
+      <div class="eyebrow">Rule check</div>
+      <div id="evidenceList" class="evidenceList">
+        <span>No data yet.</span>
+      </div>
+    </section>
+
+    <section class="panel reportPanel">
+      <div class="eyebrow">Privacy proof</div>
+      <p id="reportText">When a privacy pattern is found, MD and JSON proof are ready.</p>
+      <p id="proofGuard" class="guardLine"></p>
+    </section>
+
+    <footer class="actions">
+      <button id="toggleRecording" class="btn">Record ON</button>
+      <button id="copyText" class="btn" disabled>Copy</button>
+      <button id="saveMd" class="btn primary" disabled>Save MD</button>
+      <button id="exportLogs" class="btn" disabled>JSON</button>
+      <button id="clearLogs" class="btn ghost">Clear</button>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
